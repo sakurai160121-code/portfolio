@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>櫻井翔琉 | Digital Portfolio</title>
-<meta name="description" content="大阪大学大学院 情報科学研究科 櫻井翔琉のデジタルポートフォリオ。GPU共有基盤の研究、キャリアビジョン、スキル、私生活を紹介します。">
+<meta name="description" content="大阪大学大学院 情報科学研究科 櫻井翔琉のデジタルポートフォリオ。計算資源共有システムの研究、キャリアビジョン、スキル、私生活を紹介します。">
 <style>
   :root{
     --bg:#faf9fb;
@@ -137,12 +137,17 @@
   header.hero .wrap{position:relative; z-index:1;}
   .hero-top{display:flex; align-items:center; gap:22px; flex-wrap:wrap;}
   .avatar{
-    width:88px; height:88px; border-radius:26px; flex:none;
-    background:linear-gradient(135deg, var(--c-profile), var(--c-life));
-    display:flex; align-items:center; justify-content:center;
-    font-size:1.9rem; font-weight:800; color:#fff;
+    width:92px; height:92px; border-radius:26px; flex:none;
+    overflow:hidden;
     box-shadow:var(--shadow);
     transform:rotate(-4deg);
+    border:3px solid var(--surface);
+  }
+  .avatar img{
+    width:100%; height:100%;
+    object-fit:cover;
+    object-position:center 30%;
+    display:block;
   }
   .hero-name{font-size:2.1rem; margin-bottom:4px;}
   .hero-name .kana{font-size:0.95rem; font-weight:600; color:var(--ink-3); margin-left:10px;}
@@ -190,9 +195,9 @@
   .card:hover{box-shadow:var(--shadow-hover); transform:translateY(-2px);}
   .card + .card{margin-top:18px;}
   .card h3{font-size:1.08rem; margin-bottom:10px; display:flex; align-items:center; gap:8px;}
-  .card h4{font-size:0.95rem; margin:14px 0 6px; color:var(--ink-2);}
   .card p{color:var(--ink-2); font-size:0.96rem;}
   .card ul{color:var(--ink-2); font-size:0.96rem;}
+  .card p:last-child{margin-bottom:0;}
 
   /* profile grid */
   .profile-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;}
@@ -207,7 +212,7 @@
     position:relative;
     padding-left:26px;
     border-left:3px solid var(--tl-color, var(--border));
-    margin-bottom:22px;
+    margin-bottom:26px;
   }
   .tl-item:last-child{margin-bottom:0;}
   .tl-item::before{
@@ -226,36 +231,8 @@
   .tl-item.past{--tl-color:var(--c-past);}
   .tl-item.present{--tl-color:var(--c-present);}
   .tl-item.future{--tl-color:var(--c-future);}
-
-  .subcard{
-    background:var(--surface-2);
-    border-radius:var(--radius-m);
-    padding:16px 18px;
-    margin:10px 0;
-  }
-  .subcard h4{margin:0 0 6px 0; font-size:0.93rem; color:var(--ink);}
-  .subcard p{margin:0; font-size:0.92rem; color:var(--ink-2);}
-
-  .stat-row{display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 4px;}
-  .stat{
-    background:var(--surface); border:1px solid var(--border);
-    border-radius:var(--radius-s);
-    padding:9px 14px;
-    font-size:0.85rem;
-    display:flex; flex-direction:column; gap:2px;
-    min-width:120px;
-  }
-  .stat b{font-size:1.05rem; color:var(--c-present);}
-  .stat span{color:var(--ink-3); font-size:0.76rem;}
-
-  .future-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:6px;}
-  .future-card{
-    background:var(--c-future-bg);
-    border-radius:var(--radius-m);
-    padding:18px 16px;
-  }
-  .future-card .yr{font-weight:800; color:var(--c-future); font-size:0.85rem; margin-bottom:6px; display:block;}
-  .future-card p{margin:0; font-size:0.88rem; color:var(--ink-2);}
+  .tl-item p{color:var(--ink-2); font-size:0.96rem;}
+  .tl-item p:last-child{margin-bottom:0;}
 
   /* research */
   .tool-chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
@@ -273,9 +250,20 @@
     margin:14px 0;
   }
   .highlight-quote b{color:var(--ink);}
+  .highlight-quote.future{border-left-color:var(--c-future); background:var(--c-future-bg);}
+  .highlight-quote.life{border-left-color:var(--c-life); background:var(--c-life-bg);}
+
+  .step-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:14px;}
+  .step-card{background:var(--surface-2); border-radius:var(--radius-m); padding:16px 18px;}
+  .step-card .num{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:0.78rem; font-weight:800; color:var(--c-research);
+    letter-spacing:0.02em; margin-bottom:8px;
+  }
+  .step-card p{margin:0; font-size:0.88rem; color:var(--ink-2);}
 
   /* skills */
-  .skill-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .skill-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:16px;}
   .skill-block h4{margin:0 0 10px; font-size:0.92rem; color:var(--c-skills); display:flex; align-items:center; gap:6px;}
   .skill-chips{display:flex; flex-wrap:wrap; gap:7px;}
   .skill-chips span{
@@ -294,7 +282,7 @@
   .achv-item div .d{color:var(--ink-3); font-size:0.8rem;}
 
   /* life */
-  .life-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .life-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:16px;}
   .life-card{
     background:var(--surface); border:1px solid var(--border);
     border-radius:var(--radius-l); padding:20px;
@@ -340,7 +328,7 @@
   #top-btn:hover{transform:translateY(-3px);}
 
   @media (max-width:720px){
-    .future-grid, .skill-grid, .life-grid, .two-col{grid-template-columns:1fr;}
+    .skill-grid, .life-grid, .two-col, .step-grid{grid-template-columns:1fr;}
     .hero-name{font-size:1.7rem;}
     header.hero{padding:44px 0 40px;}
     section{padding:42px 0;}
@@ -365,20 +353,19 @@
 <header class="hero">
   <div class="wrap">
     <div class="hero-top">
-      <div class="avatar">桜</div>
+      <div class="avatar"><img src="IMG_5108.JPG" alt="櫻井翔琉"></div>
       <div>
         <h1 class="hero-name">櫻井 翔琉<span class="kana">さくらい かける</span></h1>
         <div class="hero-affil">大阪大学大学院 情報科学研究科 情報ネットワーク学専攻 修士課程<span class="lab">下西研究室</span></div>
       </div>
     </div>
     <p class="hero-intro">
-      ネットワーク技術とAIインフラに興味を持ち、<strong>「技術を社会でどう活かすか」</strong>という視点で研究を行っています。現在は、学内に分散するGPU資源を共同利用するGPU共有基盤<strong>「Air Computing Pool（ACP）」</strong>の研究に取り組んでおり、単なる性能向上ではなく、利用者が安心して参加できる仕組みの設計を目指しています。将来はIT・テクノロジーを軸に、顧客の課題を技術で解決する<strong>コンサルタント・プロジェクトマネージャー</strong>として活躍したいと考えています。
+      <strong>「新しい技術を社会でより使いやすい形にすること」</strong>に関心を持ち、情報科学を学んでいます。技術的な性能だけでなく、利用する人の立場や使いやすさを考えながら設計することを大切にしています。
     </p>
     <div class="profile-tags">
-      <span>#GPU共有基盤</span>
+      <span>#計算資源共有</span>
       <span>#ネットワーク</span>
-      <span>#AIインフラ</span>
-      <span>#ITコンサル志望</span>
+      <span>#クラウド</span>
       <span>#バスケットボール</span>
     </div>
   </div>
@@ -389,8 +376,9 @@
     <div class="sec-head"><div class="sec-icon">👤</div><h2>プロフィール</h2></div>
     <p class="sec-sub">私が何者か、どんな視点で研究や仕事に向き合っているか</p>
     <div class="card">
-      <p>大阪大学大学院 情報科学研究科 情報ネットワーク学専攻 修士課程に所属し、下西研究室でネットワーク・分散システムを研究しています。学部時代に培ったネットワーク／クラウド／AIの知識を土台に、「既存技術を使う」だけでなく「新しい仕組みを設計する」ことに面白さを感じ、大学院へ進学しました。</p>
-      <p style="margin:0;">研究テーマは、GPU資源を学内で共有する基盤「Air Computing Pool」。技術面だけでなく、利用者の心理的なハードルまで考慮したシステム設計に取り組んでいます。</p>
+      <p>はじめまして。大阪大学大学院で情報ネットワークを研究している櫻井翔琉です。</p>
+      <p>私は、「新しい技術を社会でより使いやすい形にすること」に興味を持ち、情報科学を学んでいます。大学院では、AIの発展によって重要性が増している計算資源を、より多くの人が効率よく利用できる仕組みについて研究しています。技術的な性能だけでなく、利用する人の立場や使いやすさを考えながら設計することを大切にしています。</p>
+      <p>研究だけでなく、システム開発や長期インターンシップ、アルバイトなどにも積極的に取り組み、さまざまな立場の人と協力しながら課題を解決する経験を重ねてきました。新しいことに挑戦し、自分の考えを形にしていく過程に大きなやりがいを感じています。</p>
     </div>
   </div>
 </section>
@@ -404,58 +392,24 @@
       <div class="timeline">
 
         <div class="tl-item past">
-          <div class="tl-label">⏮ 過去</div>
-          <h3>大学院進学を決めた理由</h3>
-          <p>大学でネットワークやクラウドコンピューティングを学ぶ中で、「既存技術を利用する」だけではなく「新しい仕組みを設計する」ことに面白さを感じました。特に生成AIの発展に伴ってGPU需要が急増している一方、高性能GPUは高価で、多くの研究室では十分な計算資源を確保できないという課題に興味を持ち、この課題を自分の手で解決したいという思いから大学院へ進学しました。</p>
-
-          <div class="subcard">
-            <h4>📚 学部時代</h4>
-            <p>情報科学を中心に、ネットワーク・クラウド・データベース・AI・アルゴリズムなど幅広く学習。PBLでは5人チームでAIを用いた煽り運転検知システムを開発し、途中でメンバーが離脱するトラブルを役割再編成で乗り越え、<b>15チーム中1位</b>を獲得しました。この経験からチームマネジメント・柔軟性・課題解決力を身につけました。</p>
-          </div>
-
-          <div class="subcard">
-            <h4>🍽️ アルバイト（飲食店・約2年／時間帯責任者）</h4>
-            <p>店舗のGoogleレビュー評価の低さを課題と捉え、QRコードを用いたレビュー促進施策を提案・実施。現場の課題を分析し改善策を実行する力を養いました。</p>
-            <div class="stat-row">
-              <div class="stat"><b>3.5 → 4.5</b><span>Googleレビュー評価</span></div>
-            </div>
-          </div>
-
-          <div class="subcard">
-            <h4>💼 長期インターン</h4>
-            <p>営業インターンでアポイント獲得率・商談化率の向上に貢献。現在はWeb開発企業でバックエンド開発に携わり、Docker・AWS・API開発などの実務経験を積んでいます。</p>
-            <div class="stat-row">
-              <div class="stat"><b>+15%</b><span>アポイント獲得率</span></div>
-              <div class="stat"><b>+10%</b><span>商談化率</span></div>
-            </div>
-          </div>
+          <div class="tl-label">⏮ これまで</div>
+          <p>大学では情報科学を学び、プログラミングやネットワーク、クラウドコンピューティングなど、情報技術の基礎から応用まで幅広く学んできました。</p>
+          <p>講義だけでなく、チームでのシステム開発や研究活動を通じて、技術を実際の課題解決に活かす経験を積んできました。また、長期インターンシップでは実際の開発や業務改善に携わり、大学では得られない実践的な経験も重ねています。</p>
+          <p>アルバイトでは、焼肉店で4年間、接客や調理補助に携わり、忙しい現場でのチームワークや段取りの大切さを学びました。また、Web開発のアルバイトでは、飲食店向けのモバイルオーダーシステムをAWS上で運用し、実際に稼働しているサービスを支える経験を積みました。研究だけに偏ることなく、こうした活動を通じて多様な人との関わりの中で視野を広げてきました。</p>
         </div>
 
         <div class="tl-item present">
           <div class="tl-label">▶ 現在</div>
-          <h3>GPU共有基盤「Air Computing Pool」の研究</h3>
-          <p>従来のGPU共有には「自分のGPUを他人に貸したくない」という心理的ハードルがあります。そこで、GPU所有者が必要になった瞬間に必ずGPUを取り戻せる<b>「所有者優先プリエンプション」</b>という仕組みを提案。Checkpoint・GPUタスクの移行・参加インセンティブなども考慮し、「利用者が安心して参加できる共有システム」の実現を目指しています。シミュレーションをPythonで実装し、様々な条件下で性能評価を行っています。</p>
-          <div class="highlight-quote">
-            <b>現在の目標</b> — 国際会議での研究成果発表／実社会で使えるシステム設計力の習得／ITコンサルティング企業への就職／AIとインフラ双方を理解したエンジニアになること
-          </div>
+          <p>現在は大学院で研究に取り組みながら、ソフトウェア開発やクラウド技術について学びを深めています。</p>
+          <p>技術そのものを追求するだけではなく、「誰がどのように使うのか」という視点を持ちながら、より多くの人に役立つ仕組みを考えることを意識しています。</p>
+          <p style="margin-bottom:0;">研究活動や開発経験を通して、新しい知識や技術を吸収し、それを実際に形にしていくことを日々の目標としています。</p>
         </div>
 
         <div class="tl-item future">
-          <div class="tl-label">⏭ 未来</div>
-          <h3>将来のビジョン</h3>
-          <div class="future-grid">
-            <div class="future-card">
-              <span class="yr">5年後</span>
-              <p>ITコンサルタントとして、企業のDXやAI導入プロジェクトを推進。技術だけでなく顧客との対話を通じて課題を整理し、最適な解決策を提案できる人材に。</p>
-            </div>
-            <div class="future-card">
-              <span class="yr">10年後</span>
-              <p>大規模プロジェクトのPMとして数百人規模の案件をリード。AI・クラウド・ネットワークなど複数領域を横断できる人材を目指す。</p>
-            </div>
-            <div class="future-card">
-              <span class="yr">20年後</span>
-              <p>技術と経営の両方を理解する立場として、企業や社会全体のIT戦略を考える仕事に携わりたい。</p>
-            </div>
+          <div class="tl-label">⏭ これから</div>
+          <p>これからも情報技術を学び続け、社会のさまざまな課題を解決できるような仕組みづくりに携わりたいと考えています。</p>
+          <div class="highlight-quote future" style="margin-bottom:0;">
+            技術だけでなく、<b>人とのコミュニケーションやチームでのものづくり</b>も大切にしながら、多くの人に価値を届けられる人材を目指しています。
           </div>
         </div>
 
@@ -467,22 +421,46 @@
 <section id="research">
   <div class="wrap">
     <div class="sec-head"><div class="sec-icon">🔬</div><h2>研究</h2></div>
-    <p class="sec-sub">所有者優先権を保証するGPU共有基盤「Air Computing Pool」</p>
+    <p class="sec-sub">使われていない時間のGPUを、必要な人へつなぐ「Air Computing Pool」の研究</p>
 
     <div class="card">
-      <h3>💡 なぜ必要か</h3>
-      <p>大学には多くのGPUサーバがありますが、研究室ごとに管理されているため他研究室のGPUを自由に利用できません。一方で、多くのGPUは使われていない時間も存在します。そこで、空いているGPUを学内全体で共有する仕組み「Air Computing Pool」を提案しています。</p>
+      <h3>📝 研究テーマ</h3>
+      <p>大学内で眠っているGPUの空き時間を、必要な人が必要なときに使えるようにする仕組み「Air Computing Pool」を研究しています。イメージとしては、空いている時間だけ部屋を貸し借りできる<b>Airbnbのコンピュータ版</b>です。</p>
 
-      <h3>🎯 研究の特徴</h3>
-      <p>従来研究は「どうすればGPUを効率よく使えるか」だけを考えていました。しかし私は「そもそも利用者は共有に参加してくれるのか」という視点に注目し、利用者心理まで考慮した共有システム設計を行っている点が特徴です。</p>
-
-      <div class="highlight-quote">
-        システム性能だけでなく、<b>人の行動や心理まで設計対象になる</b>ところが面白さです。技術だけでは解決できない問題に挑戦していることが、この研究の魅力だと感じています。
+      <h3>🧭 挑戦のきっかけと取り組み</h3>
+      <div class="step-grid">
+        <div class="step-card">
+          <span class="num">🧩 課題</span>
+          <p>AI・機械学習の広がりでGPUへの需要が急増する一方、大規模な実験でGPUを長時間占有すると他のメンバーが全く使えなくなってしまいます。クラウドは費用が高く、学生には現実的な選択肢ではありません。研究室全体で、慢性的な計算資源不足という課題を抱えていました。</p>
+        </div>
+        <div class="step-card">
+          <span class="num">💡 着想</span>
+          <p>深夜や週末、研究室のGPUはただ止まっていることがほとんど。問題は総量ではなく、空いている時間を誰も使えていないことだと気づきました。Airbnbが空き部屋を有効活用するように、使っていない時間だけ計算資源を貸し借りできる仕組みを作れないかと考えたのが出発点です。</p>
+        </div>
+        <div class="step-card">
+          <span class="num">🛠️ 取り組み</span>
+          <p>最大の課題は「誰かが使いたくなった瞬間に、どのマシンを割り当てるか」を自動で判断する仕組みでした。急ぎの処理か、どのくらい時間がかかるか、今どのマシンが空いているか。この3つを組み合わせて最適な割り当てを行うアルゴリズムを自分で設計・実装し、様々な状況を想定してシミュレーションを繰り返しました。</p>
+        </div>
+        <div class="step-card">
+          <span class="num">🏆 成果</span>
+          <p>シミュレーションの結果、コスト削減と計算資源の有効活用を同時に実現できることを示せました。この研究をRISING2025で発表したところ、優秀発表賞をいただくことができました。研究室で実際に困った経験を出発点に、アイデアを形にして評価してもらえたことは、自分にとって大きな挑戦の経験になりました。</p>
+        </div>
       </div>
 
-      <h3 style="margin-top:22px;">🛠️ 使用ツール</h3>
+      <h3 style="margin-top:22px;">💭 研究の面白さ</h3>
+      <div class="highlight-quote">
+        システムとして優れているだけでは十分ではなく、実際に利用する人が<b>「使ってみたい」</b>と思える仕組みであることも重要です。技術と人の両方の視点から考えられることが、この研究の魅力だと感じています。
+      </div>
+
+      <h3 style="margin-top:22px;">🛠️ 開発で使っている技術</h3>
       <div class="tool-chips">
-        <span>Python</span><span>Streamlit</span><span>Docker</span><span>AWS</span><span>Linux</span><span>Git</span><span>Matplotlib</span>
+        <span>Python</span><span>Docker</span><span>AWS</span><span>Linux</span><span>Git</span><span>Streamlit</span>
+      </div>
+
+      <h3 style="margin-top:22px;">💻 デジタルツール活用</h3>
+      <p>研究のミーティング資料や進捗管理には<b>Notion</b>を、読んだ論文の内容整理には<b>Obsidian</b>を使っています。ページ同士をリンクでつなげられるObsidianは、複数の論文の要点を後から見返して結びつけ直すのに向いていて、自分の研究ノートづくりに欠かせないツールになっています。</p>
+      <div class="tool-chips">
+        <span>Notion</span><span>Obsidian</span>
       </div>
     </div>
   </div>
@@ -496,38 +474,30 @@
     <div class="card">
       <div class="skill-grid">
         <div class="skill-block">
-          <h4>💻 プログラミング</h4>
-          <div class="skill-chips"><span>Python</span><span>Java</span><span>C</span><span>SQL</span><span>SML</span></div>
+          <h4>💻 スキル</h4>
+          <div class="skill-chips"><span>Python</span><span>Java</span><span>C</span><span>SQL</span><span>Linux</span><span>Docker</span><span>AWS</span><span>Git</span></div>
         </div>
         <div class="skill-block">
-          <h4>☁️ クラウド・インフラ</h4>
-          <div class="skill-chips"><span>AWS</span><span>Docker</span><span>Linux</span><span>Git</span></div>
-        </div>
-        <div class="skill-block">
-          <h4>🔬 研究分野</h4>
-          <div class="skill-chips"><span>GPU共有基盤</span><span>ネットワーク</span><span>クラウドコンピューティング</span><span>分散システム</span></div>
-        </div>
-        <div class="skill-block">
-          <h4>🗣️ 資格・語学</h4>
+          <h4>🗣️ 語学・資格</h4>
           <div class="skill-chips"><span>TOEIC 780点</span></div>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <h3>🏆 受賞・研究発表</h3>
+      <h3>🏆 研究・受賞</h3>
       <div class="achv-list">
+        <div class="achv-item">
+          <div class="ico">📢</div>
+          <div><p class="t">電子情報通信学会 IN研究会</p><p class="d">発表</p></div>
+        </div>
         <div class="achv-item">
           <div class="ico">🥇</div>
           <div><p class="t">RISING 2025 Best Poster Award</p><p class="d">受賞</p></div>
         </div>
         <div class="achv-item">
-          <div class="ico">📢</div>
-          <div><p class="t">電子情報通信学会 IN研究会</p><p class="d">研究発表</p></div>
-        </div>
-        <div class="achv-item">
           <div class="ico">🌍</div>
-          <div><p class="t">Euro-Par Workshop</p><p class="d">投稿</p></div>
+          <div><p class="t">国際ワークショップ</p><p class="d">論文投稿</p></div>
         </div>
       </div>
     </div>
@@ -542,38 +512,18 @@
     <div class="life-grid">
       <div class="life-card">
         <span class="emoji">🏀</span>
-        <h4>バスケットボール</h4>
-        <p>中学・高校ではバスケ部に所属し、高校ではキャプテンを務めました。大学でもサークルで活動を続け、チームスポーツを通じて協調性やリーダーシップを培っています。</p>
+        <h4>体を動かすこと</h4>
+        <p>バスケットボールや筋力トレーニングを続けています。学生時代はバスケットボール部でキャプテンを務めた経験があり、チームで目標に向かって努力することの大切さを学びました。</p>
       </div>
       <div class="life-card">
-        <span class="emoji">💪</span>
-        <h4>筋力トレーニング</h4>
-        <p>健康維持と気分転換を兼ねてジムに通っています。継続して体を鍛えることで、体力だけでなく目標に向けて努力を積み重ねる習慣も身につけています。</p>
-      </div>
-      <div class="life-card">
-        <span class="emoji">✂️</span>
-        <h4>セルフカット</h4>
-        <p>約7年間、自分で髪を切っています。試行錯誤しながら工夫することが好きで、細かな部分までこだわる性格を表す趣味のひとつです。</p>
+        <span class="emoji">💻</span>
+        <h4>技術への好奇心</h4>
+        <p>新しい技術やAIに関する情報を調べたり、実際に試したりすることも趣味の一つです。気になった技術はまず触れてみることを大切にしており、学びを楽しみながら知識を広げています。</p>
       </div>
     </div>
 
-    <div class="two-col">
-      <div class="card mini-card">
-        <h4>🌿 リフレッシュ方法</h4>
-        <ul>
-          <li>ジムで運動する</li>
-          <li>バスケットボールをする</li>
-          <li>新しい技術やAI関連の記事を読む</li>
-        </ul>
-      </div>
-      <div class="card mini-card">
-        <h4>✨ 好きなこと</h4>
-        <ul>
-          <li>AI・生成AIの最新動向を追うこと</li>
-          <li>技術を社会課題の解決にどう活かせるかを考えること</li>
-          <li>新しい技術を学び、実際に手を動かして試すこと</li>
-        </ul>
-      </div>
+    <div class="highlight-quote life" style="margin-top:18px;">
+      休日は運動をしたり、新しい場所へ出かけたりしながら気分転換をしています。研究でも日常生活でも、<b>好奇心を持って挑戦し続けること</b>を大切にしています。
     </div>
   </div>
 </section>
