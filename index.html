@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>櫻井翔琉 | Digital Portfolio</title>
+<meta name="description" content="大阪大学大学院 情報科学研究科 櫻井翔琉のデジタルポートフォリオ。GPU共有基盤の研究、キャリアビジョン、スキル、私生活を紹介します。">
+<style>
+  :root{
+    --bg:#faf9fb;
+    --surface:#ffffff;
+    --surface-2:#f4f2f8;
+    --ink:#1c1a24;
+    --ink-2:#4b4758;
+    --ink-3:#8b8698;
+    --border:#e8e4ef;
+    --shadow: 0 4px 24px rgba(30,20,60,0.06);
+    --shadow-hover: 0 10px 32px rgba(30,20,60,0.12);
+
+    --c-profile:#6d5ce8;
+    --c-profile-bg:#efecfd;
+    --c-past:#2f7de1;
+    --c-past-bg:#e8f1fd;
+    --c-present:#12a683;
+    --c-present-bg:#e2f7f1;
+    --c-future:#e0862a;
+    --c-future-bg:#fdf0e0;
+    --c-research:#a338c4;
+    --c-research-bg:#f7e9fb;
+    --c-skills:#0f9aa8;
+    --c-skills-bg:#e1f5f7;
+    --c-life:#e0378a;
+    --c-life-bg:#fdeaf3;
+
+    --radius-l:20px;
+    --radius-m:14px;
+    --radius-s:9px;
+    --maxw:880px;
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#131118;
+      --surface:#1c1926;
+      --surface-2:#241f31;
+      --ink:#f1eef7;
+      --ink-2:#c7c1d6;
+      --ink-3:#8a8399;
+      --border:#332d42;
+      --shadow: 0 4px 24px rgba(0,0,0,0.35);
+      --shadow-hover: 0 10px 36px rgba(0,0,0,0.5);
+
+      --c-profile:#a596f5;
+      --c-profile-bg:#2a2445;
+      --c-past:#6ba7f1;
+      --c-past-bg:#1c3350;
+      --c-present:#4fd3ac;
+      --c-present-bg:#123b30;
+      --c-future:#f0a95c;
+      --c-future-bg:#402b12;
+      --c-research:#d685ec;
+      --c-research-bg:#3a2242;
+      --c-skills:#5cd4e2;
+      --c-skills-bg:#123b40;
+      --c-life:#f280b8;
+      --c-life-bg:#401c30;
+    }
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  h1,h2,h3,h4{font-weight:800; margin:0; letter-spacing:0.01em;}
+  p{margin:0 0 0.9em 0;}
+  ul{margin:0.5em 0; padding-left:1.3em;}
+  li{margin:0.3em 0;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+
+  /* ---------- nav ---------- */
+  nav.toc{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(10px);
+    background:color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom:1px solid var(--border);
+  }
+  nav.toc .wrap{
+    display:flex; align-items:center; gap:4px;
+    overflow-x:auto;
+    padding-top:12px; padding-bottom:12px;
+    scrollbar-width:none;
+  }
+  nav.toc .wrap::-webkit-scrollbar{display:none;}
+  nav.toc a{
+    flex:none;
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:0.86rem; font-weight:700;
+    text-decoration:none;
+    color:var(--ink-2);
+    padding:7px 13px;
+    border-radius:999px;
+    white-space:nowrap;
+    transition:background .15s ease, color .15s ease;
+  }
+  nav.toc a:hover{background:var(--surface-2); color:var(--ink);}
+  nav.toc .brand{
+    font-weight:800; font-size:0.95rem; color:var(--ink);
+    margin-right:10px; flex:none;
+  }
+
+  /* ---------- hero ---------- */
+  header.hero{
+    padding:64px 0 56px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute; inset:-40% -10% auto -10%;
+    height:420px;
+    background:
+      radial-gradient(340px 220px at 12% 20%, color-mix(in srgb, var(--c-profile) 26%, transparent), transparent 70%),
+      radial-gradient(300px 220px at 85% 10%, color-mix(in srgb, var(--c-life) 20%, transparent), transparent 70%),
+      radial-gradient(260px 200px at 60% 60%, color-mix(in srgb, var(--c-present) 18%, transparent), transparent 70%);
+    filter:blur(6px);
+    pointer-events:none;
+    z-index:0;
+  }
+  header.hero .wrap{position:relative; z-index:1;}
+  .hero-top{display:flex; align-items:center; gap:22px; flex-wrap:wrap;}
+  .avatar{
+    width:88px; height:88px; border-radius:26px; flex:none;
+    background:linear-gradient(135deg, var(--c-profile), var(--c-life));
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.9rem; font-weight:800; color:#fff;
+    box-shadow:var(--shadow);
+    transform:rotate(-4deg);
+  }
+  .hero-name{font-size:2.1rem; margin-bottom:4px;}
+  .hero-name .kana{font-size:0.95rem; font-weight:600; color:var(--ink-3); margin-left:10px;}
+  .hero-affil{color:var(--ink-2); font-size:0.98rem; font-weight:600;}
+  .hero-affil .lab{
+    display:inline-block; margin-left:8px;
+    background:var(--c-profile-bg); color:var(--c-profile);
+    padding:2px 10px; border-radius:999px; font-size:0.8rem; font-weight:700;
+  }
+  .hero-intro{
+    margin-top:26px;
+    font-size:1.06rem;
+    color:var(--ink-2);
+    max-width:56ch;
+  }
+  .hero-intro strong{color:var(--ink); font-weight:800;}
+
+  /* ---------- sections ---------- */
+  section{padding:58px 0;}
+  section + section{border-top:1px solid var(--border);}
+  .sec-head{display:flex; align-items:center; gap:12px; margin-bottom:8px;}
+  .sec-icon{
+    width:42px; height:42px; border-radius:13px; flex:none;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.3rem;
+  }
+  .sec-head h2{font-size:1.55rem;}
+  .sec-sub{color:var(--ink-3); font-size:0.92rem; margin:0 0 30px 0; padding-left:54px;}
+
+  #profile .sec-icon{background:var(--c-profile-bg); color:var(--c-profile);}
+  #career .sec-icon{background:var(--c-present-bg); color:var(--c-present);}
+  #research .sec-icon{background:var(--c-research-bg); color:var(--c-research);}
+  #skills .sec-icon{background:var(--c-skills-bg); color:var(--c-skills);}
+  #life .sec-icon{background:var(--c-life-bg); color:var(--c-life);}
+
+  /* ---------- cards ---------- */
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-l);
+    padding:26px 28px;
+    box-shadow:var(--shadow);
+    transition:box-shadow .2s ease, transform .2s ease;
+  }
+  .card:hover{box-shadow:var(--shadow-hover); transform:translateY(-2px);}
+  .card + .card{margin-top:18px;}
+  .card h3{font-size:1.08rem; margin-bottom:10px; display:flex; align-items:center; gap:8px;}
+  .card h4{font-size:0.95rem; margin:14px 0 6px; color:var(--ink-2);}
+  .card p{color:var(--ink-2); font-size:0.96rem;}
+  .card ul{color:var(--ink-2); font-size:0.96rem;}
+
+  /* profile grid */
+  .profile-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;}
+  .profile-tags span{
+    background:var(--surface-2); border:1px solid var(--border);
+    padding:6px 13px; border-radius:999px; font-size:0.83rem; font-weight:700; color:var(--ink-2);
+  }
+
+  /* timeline */
+  .timeline{position:relative; padding-left:0;}
+  .tl-item{
+    position:relative;
+    padding-left:26px;
+    border-left:3px solid var(--tl-color, var(--border));
+    margin-bottom:22px;
+  }
+  .tl-item:last-child{margin-bottom:0;}
+  .tl-item::before{
+    content:"";
+    position:absolute; left:-9px; top:2px;
+    width:15px; height:15px; border-radius:50%;
+    background:var(--tl-color, var(--ink-3));
+    border:3px solid var(--bg);
+  }
+  .tl-label{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:0.78rem; font-weight:800; letter-spacing:0.04em;
+    color:var(--tl-color); text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .tl-item.past{--tl-color:var(--c-past);}
+  .tl-item.present{--tl-color:var(--c-present);}
+  .tl-item.future{--tl-color:var(--c-future);}
+
+  .subcard{
+    background:var(--surface-2);
+    border-radius:var(--radius-m);
+    padding:16px 18px;
+    margin:10px 0;
+  }
+  .subcard h4{margin:0 0 6px 0; font-size:0.93rem; color:var(--ink);}
+  .subcard p{margin:0; font-size:0.92rem; color:var(--ink-2);}
+
+  .stat-row{display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 4px;}
+  .stat{
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:var(--radius-s);
+    padding:9px 14px;
+    font-size:0.85rem;
+    display:flex; flex-direction:column; gap:2px;
+    min-width:120px;
+  }
+  .stat b{font-size:1.05rem; color:var(--c-present);}
+  .stat span{color:var(--ink-3); font-size:0.76rem;}
+
+  .future-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:6px;}
+  .future-card{
+    background:var(--c-future-bg);
+    border-radius:var(--radius-m);
+    padding:18px 16px;
+  }
+  .future-card .yr{font-weight:800; color:var(--c-future); font-size:0.85rem; margin-bottom:6px; display:block;}
+  .future-card p{margin:0; font-size:0.88rem; color:var(--ink-2);}
+
+  /* research */
+  .tool-chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+  .tool-chips span{
+    background:var(--c-research-bg); color:var(--c-research);
+    padding:6px 13px; border-radius:999px; font-size:0.83rem; font-weight:700;
+  }
+  .highlight-quote{
+    border-left:3px solid var(--c-research);
+    background:var(--c-research-bg);
+    padding:14px 18px;
+    border-radius:0 var(--radius-m) var(--radius-m) 0;
+    font-size:0.94rem;
+    color:var(--ink-2);
+    margin:14px 0;
+  }
+  .highlight-quote b{color:var(--ink);}
+
+  /* skills */
+  .skill-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .skill-block h4{margin:0 0 10px; font-size:0.92rem; color:var(--c-skills); display:flex; align-items:center; gap:6px;}
+  .skill-chips{display:flex; flex-wrap:wrap; gap:7px;}
+  .skill-chips span{
+    background:var(--surface-2); border:1px solid var(--border);
+    padding:5px 11px; border-radius:8px; font-size:0.83rem; font-weight:600; color:var(--ink-2);
+  }
+  .achv-list{display:flex; flex-direction:column; gap:10px; margin-top:6px;}
+  .achv-item{
+    display:flex; gap:12px; align-items:flex-start;
+    background:var(--surface-2); border-radius:var(--radius-m);
+    padding:12px 15px;
+  }
+  .achv-item .ico{font-size:1.15rem; flex:none;}
+  .achv-item div p{margin:0; font-size:0.88rem;}
+  .achv-item div .t{font-weight:700; color:var(--ink); font-size:0.92rem;}
+  .achv-item div .d{color:var(--ink-3); font-size:0.8rem;}
+
+  /* life */
+  .life-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .life-card{
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:var(--radius-l); padding:20px;
+    box-shadow:var(--shadow);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .life-card:hover{transform:translateY(-3px) rotate(-0.5deg); box-shadow:var(--shadow-hover);}
+  .life-card .emoji{font-size:1.6rem; margin-bottom:8px; display:block;}
+  .life-card h4{margin:0 0 6px; font-size:1rem;}
+  .life-card p{font-size:0.87rem; color:var(--ink-2); margin:0;}
+
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:20px;}
+  .mini-card h4{display:flex; align-items:center; gap:6px; margin:0 0 10px; font-size:0.95rem;}
+  .mini-card ul{margin:0; font-size:0.9rem; color:var(--ink-2);}
+
+  /* footer */
+  footer{
+    padding:50px 0 70px;
+    text-align:center;
+    color:var(--ink-3);
+    font-size:0.85rem;
+  }
+  footer .tag{
+    display:inline-block;
+    background:linear-gradient(135deg, var(--c-profile), var(--c-life));
+    color:#fff; font-weight:700; font-size:0.8rem;
+    padding:7px 16px; border-radius:999px;
+    margin-bottom:14px;
+  }
+
+  #top-btn{
+    position:fixed; right:20px; bottom:20px;
+    width:44px; height:44px; border-radius:50%;
+    background:var(--surface); border:1px solid var(--border);
+    box-shadow:var(--shadow);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.1rem; cursor:pointer;
+    opacity:0; pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+    z-index:60;
+  }
+  #top-btn.show{opacity:1; pointer-events:auto;}
+  #top-btn:hover{transform:translateY(-3px);}
+
+  @media (max-width:720px){
+    .future-grid, .skill-grid, .life-grid, .two-col{grid-template-columns:1fr;}
+    .hero-name{font-size:1.7rem;}
+    header.hero{padding:44px 0 40px;}
+    section{padding:42px 0;}
+    .sec-sub{padding-left:0; margin-bottom:22px;}
+    .card{padding:20px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="toc">
+  <div class="wrap">
+    <span class="brand">Kakeru Sakurai</span>
+    <a href="#profile">👤 プロフィール</a>
+    <a href="#career">🛤️ キャリア</a>
+    <a href="#research">🔬 研究</a>
+    <a href="#skills">🎓 スキル・実績</a>
+    <a href="#life">🌱 私生活</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="avatar">桜</div>
+      <div>
+        <h1 class="hero-name">櫻井 翔琉<span class="kana">さくらい かける</span></h1>
+        <div class="hero-affil">大阪大学大学院 情報科学研究科 情報ネットワーク学専攻 修士課程<span class="lab">下西研究室</span></div>
+      </div>
+    </div>
+    <p class="hero-intro">
+      ネットワーク技術とAIインフラに興味を持ち、<strong>「技術を社会でどう活かすか」</strong>という視点で研究を行っています。現在は、学内に分散するGPU資源を共同利用するGPU共有基盤<strong>「Air Computing Pool（ACP）」</strong>の研究に取り組んでおり、単なる性能向上ではなく、利用者が安心して参加できる仕組みの設計を目指しています。将来はIT・テクノロジーを軸に、顧客の課題を技術で解決する<strong>コンサルタント・プロジェクトマネージャー</strong>として活躍したいと考えています。
+    </p>
+    <div class="profile-tags">
+      <span>#GPU共有基盤</span>
+      <span>#ネットワーク</span>
+      <span>#AIインフラ</span>
+      <span>#ITコンサル志望</span>
+      <span>#バスケットボール</span>
+    </div>
+  </div>
+</header>
+
+<section id="profile">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-icon">👤</div><h2>プロフィール</h2></div>
+    <p class="sec-sub">私が何者か、どんな視点で研究や仕事に向き合っているか</p>
+    <div class="card">
+      <p>大阪大学大学院 情報科学研究科 情報ネットワーク学専攻 修士課程に所属し、下西研究室でネットワーク・分散システムを研究しています。学部時代に培ったネットワーク／クラウド／AIの知識を土台に、「既存技術を使う」だけでなく「新しい仕組みを設計する」ことに面白さを感じ、大学院へ進学しました。</p>
+      <p style="margin:0;">研究テーマは、GPU資源を学内で共有する基盤「Air Computing Pool」。技術面だけでなく、利用者の心理的なハードルまで考慮したシステム設計に取り組んでいます。</p>
+    </div>
+  </div>
+</section>
+
+<section id="career">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-icon">🛤️</div><h2>キャリア</h2></div>
+    <p class="sec-sub">どこから来て、今どこにいて、どこへ向かおうとしているのか</p>
+
+    <div class="card">
+      <div class="timeline">
+
+        <div class="tl-item past">
+          <div class="tl-label">⏮ 過去</div>
+          <h3>大学院進学を決めた理由</h3>
+          <p>大学でネットワークやクラウドコンピューティングを学ぶ中で、「既存技術を利用する」だけではなく「新しい仕組みを設計する」ことに面白さを感じました。特に生成AIの発展に伴ってGPU需要が急増している一方、高性能GPUは高価で、多くの研究室では十分な計算資源を確保できないという課題に興味を持ち、この課題を自分の手で解決したいという思いから大学院へ進学しました。</p>
+
+          <div class="subcard">
+            <h4>📚 学部時代</h4>
+            <p>情報科学を中心に、ネットワーク・クラウド・データベース・AI・アルゴリズムなど幅広く学習。PBLでは5人チームでAIを用いた煽り運転検知システムを開発し、途中でメンバーが離脱するトラブルを役割再編成で乗り越え、<b>15チーム中1位</b>を獲得しました。この経験からチームマネジメント・柔軟性・課題解決力を身につけました。</p>
+          </div>
+
+          <div class="subcard">
+            <h4>🍽️ アルバイト（飲食店・約2年／時間帯責任者）</h4>
+            <p>店舗のGoogleレビュー評価の低さを課題と捉え、QRコードを用いたレビュー促進施策を提案・実施。現場の課題を分析し改善策を実行する力を養いました。</p>
+            <div class="stat-row">
+              <div class="stat"><b>3.5 → 4.5</b><span>Googleレビュー評価</span></div>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <h4>💼 長期インターン</h4>
+            <p>営業インターンでアポイント獲得率・商談化率の向上に貢献。現在はWeb開発企業でバックエンド開発に携わり、Docker・AWS・API開発などの実務経験を積んでいます。</p>
+            <div class="stat-row">
+              <div class="stat"><b>+15%</b><span>アポイント獲得率</span></div>
+              <div class="stat"><b>+10%</b><span>商談化率</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item present">
+          <div class="tl-label">▶ 現在</div>
+          <h3>GPU共有基盤「Air Computing Pool」の研究</h3>
+          <p>従来のGPU共有には「自分のGPUを他人に貸したくない」という心理的ハードルがあります。そこで、GPU所有者が必要になった瞬間に必ずGPUを取り戻せる<b>「所有者優先プリエンプション」</b>という仕組みを提案。Checkpoint・GPUタスクの移行・参加インセンティブなども考慮し、「利用者が安心して参加できる共有システム」の実現を目指しています。シミュレーションをPythonで実装し、様々な条件下で性能評価を行っています。</p>
+          <div class="highlight-quote">
+            <b>現在の目標</b> — 国際会議での研究成果発表／実社会で使えるシステム設計力の習得／ITコンサルティング企業への就職／AIとインフラ双方を理解したエンジニアになること
+          </div>
+        </div>
+
+        <div class="tl-item future">
+          <div class="tl-label">⏭ 未来</div>
+          <h3>将来のビジョン</h3>
+          <div class="future-grid">
+            <div class="future-card">
+              <span class="yr">5年後</span>
+              <p>ITコンサルタントとして、企業のDXやAI導入プロジェクトを推進。技術だけでなく顧客との対話を通じて課題を整理し、最適な解決策を提案できる人材に。</p>
+            </div>
+            <div class="future-card">
+              <span class="yr">10年後</span>
+              <p>大規模プロジェクトのPMとして数百人規模の案件をリード。AI・クラウド・ネットワークなど複数領域を横断できる人材を目指す。</p>
+            </div>
+            <div class="future-card">
+              <span class="yr">20年後</span>
+              <p>技術と経営の両方を理解する立場として、企業や社会全体のIT戦略を考える仕事に携わりたい。</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-icon">🔬</div><h2>研究</h2></div>
+    <p class="sec-sub">所有者優先権を保証するGPU共有基盤「Air Computing Pool」</p>
+
+    <div class="card">
+      <h3>💡 なぜ必要か</h3>
+      <p>大学には多くのGPUサーバがありますが、研究室ごとに管理されているため他研究室のGPUを自由に利用できません。一方で、多くのGPUは使われていない時間も存在します。そこで、空いているGPUを学内全体で共有する仕組み「Air Computing Pool」を提案しています。</p>
+
+      <h3>🎯 研究の特徴</h3>
+      <p>従来研究は「どうすればGPUを効率よく使えるか」だけを考えていました。しかし私は「そもそも利用者は共有に参加してくれるのか」という視点に注目し、利用者心理まで考慮した共有システム設計を行っている点が特徴です。</p>
+
+      <div class="highlight-quote">
+        システム性能だけでなく、<b>人の行動や心理まで設計対象になる</b>ところが面白さです。技術だけでは解決できない問題に挑戦していることが、この研究の魅力だと感じています。
+      </div>
+
+      <h3 style="margin-top:22px;">🛠️ 使用ツール</h3>
+      <div class="tool-chips">
+        <span>Python</span><span>Streamlit</span><span>Docker</span><span>AWS</span><span>Linux</span><span>Git</span><span>Matplotlib</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-icon">🎓</div><h2>スキル・実績</h2></div>
+    <p class="sec-sub">身につけた技術と、これまでの成果</p>
+
+    <div class="card">
+      <div class="skill-grid">
+        <div class="skill-block">
+          <h4>💻 プログラミング</h4>
+          <div class="skill-chips"><span>Python</span><span>Java</span><span>C</span><span>SQL</span><span>SML</span></div>
+        </div>
+        <div class="skill-block">
+          <h4>☁️ クラウド・インフラ</h4>
+          <div class="skill-chips"><span>AWS</span><span>Docker</span><span>Linux</span><span>Git</span></div>
+        </div>
+        <div class="skill-block">
+          <h4>🔬 研究分野</h4>
+          <div class="skill-chips"><span>GPU共有基盤</span><span>ネットワーク</span><span>クラウドコンピューティング</span><span>分散システム</span></div>
+        </div>
+        <div class="skill-block">
+          <h4>🗣️ 資格・語学</h4>
+          <div class="skill-chips"><span>TOEIC 780点</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🏆 受賞・研究発表</h3>
+      <div class="achv-list">
+        <div class="achv-item">
+          <div class="ico">🥇</div>
+          <div><p class="t">RISING 2025 Best Poster Award</p><p class="d">受賞</p></div>
+        </div>
+        <div class="achv-item">
+          <div class="ico">📢</div>
+          <div><p class="t">電子情報通信学会 IN研究会</p><p class="d">研究発表</p></div>
+        </div>
+        <div class="achv-item">
+          <div class="ico">🌍</div>
+          <div><p class="t">Euro-Par Workshop</p><p class="d">投稿</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="life">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-icon">🌱</div><h2>私生活・趣味</h2></div>
+    <p class="sec-sub">学業以外の側面から見た、私という人間</p>
+
+    <div class="life-grid">
+      <div class="life-card">
+        <span class="emoji">🏀</span>
+        <h4>バスケットボール</h4>
+        <p>中学・高校ではバスケ部に所属し、高校ではキャプテンを務めました。大学でもサークルで活動を続け、チームスポーツを通じて協調性やリーダーシップを培っています。</p>
+      </div>
+      <div class="life-card">
+        <span class="emoji">💪</span>
+        <h4>筋力トレーニング</h4>
+        <p>健康維持と気分転換を兼ねてジムに通っています。継続して体を鍛えることで、体力だけでなく目標に向けて努力を積み重ねる習慣も身につけています。</p>
+      </div>
+      <div class="life-card">
+        <span class="emoji">✂️</span>
+        <h4>セルフカット</h4>
+        <p>約7年間、自分で髪を切っています。試行錯誤しながら工夫することが好きで、細かな部分までこだわる性格を表す趣味のひとつです。</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card mini-card">
+        <h4>🌿 リフレッシュ方法</h4>
+        <ul>
+          <li>ジムで運動する</li>
+          <li>バスケットボールをする</li>
+          <li>新しい技術やAI関連の記事を読む</li>
+        </ul>
+      </div>
+      <div class="card mini-card">
+        <h4>✨ 好きなこと</h4>
+        <ul>
+          <li>AI・生成AIの最新動向を追うこと</li>
+          <li>技術を社会課題の解決にどう活かせるかを考えること</li>
+          <li>新しい技術を学び、実際に手を動かして試すこと</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="tag">Thanks for reading 🙌</span>
+  <p>このポートフォリオは、これからも育てていきます。<br>ご覧いただきありがとうございました。</p>
+</footer>
+
+<button id="top-btn" aria-label="ページ上部へ戻る" title="ページ上部へ戻る">↑</button>
+
+<script>
+  var topBtn = document.getElementById('top-btn');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ topBtn.classList.add('show'); }
+    else{ topBtn.classList.remove('show'); }
+  });
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+</script>
+
+</body>
+</html>
